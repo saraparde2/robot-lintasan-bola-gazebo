@@ -1,0 +1,243 @@
+<?xml version="1.0"?>
+<!-- ROBOT UTS: versi kecil dari robot_aku (lebar 10 cm termasuk roda,
+     pelat marker 11 cm) supaya muat di celah bola 20 cm.
+     Dua LED (biru kiri, hijau kanan) di atap robot, tepat di belakang
+     pelat marker: terlihat dari kamera atas, tidak menutupi marker
+     sehingga tidak mengganggu deteksi ArUco. Dinyalakan oleh node
+     led_controller lewat layanan Gazebo /world/arena_uts/visual_config.
+     Bentuk, warna, sensor dan plugin sama dengan robot.urdf.xacro. -->
+<robot name="robot_aku" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="marker_texture_path" default=""/>
+  <xacro:property name="chassis_radius" value="0.04"/>
+  <xacro:property name="chassis_height" value="0.03"/>
+  <xacro:property name="wheel_radius"   value="0.02"/>
+  <xacro:property name="wheel_width"    value="0.008"/>
+  <xacro:property name="wheel_y"        value="0.046"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="${chassis_radius}" length="${chassis_height}"/>
+      </geometry>
+      <material name="yellow"><color rgba="1.0 0.8 0.0 1"/></material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="${chassis_radius}" length="${chassis_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.25"/>
+      <inertia ixx="0.00012" ixy="0" ixz="0" iyy="0.00012" iyz="0" izz="0.0002"/>
+    </inertial>
+  </link>
+
+  <xacro:macro name="wheel" params="prefix y_reflect">
+    <link name="${prefix}_wheel">
+      <visual>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.03"/>
+        <inertia ixx="0.000004" ixy="0" ixz="0" iyy="0.000004" iyz="0" izz="0.000006"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel"/>
+      <origin xyz="0.0 ${y_reflect * wheel_y} -0.005" rpy="-1.5708 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel prefix="left"  y_reflect="1"/>
+  <xacro:wheel prefix="right" y_reflect="-1"/>
+
+  <xacro:macro name="caster" params="prefix x_pos">
+    <link name="${prefix}_caster_wheel">
+      <visual>
+        <geometry><sphere radius="0.008"/></geometry>
+        <material name="gray"><color rgba="0.5 0.5 0.5 1"/></material>
+      </visual>
+      <collision>
+        <geometry><sphere radius="0.008"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.01"/>
+        <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}_caster_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${prefix}_caster_wheel"/>
+      <origin xyz="${x_pos} 0 -0.016"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:caster prefix="front" x_pos="0.03"/>
+  <xacro:caster prefix="rear"  x_pos="-0.03"/>
+
+  <link name="imu_link">
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.01"/>
+  </joint>
+
+  <!-- kamera depan (kotak hitam kecil = penanda DEPAN robot) -->
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.008 0.012 0.008"/></geometry>
+      <material name="black"><color rgba="0 0 0 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.062 0 0.012" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===== DUA LED DI ATAP ROBOT =====
+       Duduk di "bilah atap" hitam tepat di BELAKANG pelat marker ArUco,
+       setinggi atap, sehingga terlihat jelas dari KAMERA ATAS tetapi
+       tidak menutupi marker (deteksi ArUco tetap aman).
+       Biru = kiri, hijau = kanan (dilihat dari arah hadap robot).
+       Mati = warna gelap; menyala diatur led_controller. -->
+  <link name="led_bar">
+    <visual>
+      <geometry><box size="0.022 0.07 0.004"/></geometry>
+      <material name="led_bar_hitam"><color rgba="0.08 0.08 0.08 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.001"/>
+      <inertia ixx="0.0000001" ixy="0" ixz="0" iyy="0.0000001" iyz="0" izz="0.0000001"/>
+    </inertial>
+  </link>
+  <joint name="led_bar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="led_bar"/>
+    <origin xyz="-0.064 0 0.019" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:macro name="led" params="name y r g b">
+    <link name="${name}">
+      <visual>
+        <geometry><sphere radius="0.008"/></geometry>
+        <material name="${name}_mati"><color rgba="${r*0.25} ${g*0.25} ${b*0.25} 1"/></material>
+      </visual>
+      <inertial>
+        <mass value="0.001"/>
+        <inertia ixx="0.0000001" ixy="0" ixz="0" iyy="0.0000001" iyz="0" izz="0.0000001"/>
+      </inertial>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}"/>
+      <origin xyz="-0.064 ${y} 0.025" rpy="0 0 0"/>
+    </joint>
+    <!-- jangan digabung ke base_link supaya nama visualnya tetap
+         "${name}_visual" dan bisa diubah warnanya saat simulasi -->
+    <gazebo reference="${name}_joint">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:led name="led_biru"  y="0.02"  r="0.1" g="0.3" b="1.0"/>
+  <xacro:led name="led_hijau" y="-0.02" r="0.0" g="1.0" b="0.2"/>
+
+  <!-- Pelat marker ArUco di atas robot (hanya visual, tanpa tabrakan) -->
+  <link name="aruco_marker_link">
+    <visual>
+      <geometry><box size="0.11 0.11 0.002"/></geometry>
+      <material name="marker_white"><color rgba="1 1 1 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+  </link>
+  <joint name="aruco_marker_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="aruco_marker_link"/>
+    <origin xyz="0 0 0.021" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="aruco_marker_link">
+    <visual>
+      <material>
+        <pbr>
+          <metal>
+            <albedo_map>$(arg marker_texture_path)</albedo_map>
+            <roughness>1.0</roughness>
+            <metalness>0.0</metalness>
+          </metal>
+        </pbr>
+      </material>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.092</wheel_separation>
+      <wheel_radius>0.02</wheel_radius>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <tf_topic>/tf</tf_topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>imu</topic>
+      <plugin filename="gz-sim-imu-system"
+              name="gz::sim::systems::Imu">
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <sensor name="camera_sensor" type="camera">
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <topic>camera/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.02</near><far>100</far></clip>
+      </camera>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+
+</robot>

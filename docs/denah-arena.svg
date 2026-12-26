@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 890" font-family="Arial, sans-serif" font-size="16" fill="#222">
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d98200"/></marker></defs>
+<rect width="850" height="890" fill="#fff"/>
+<text x="425" y="40" font-size="21" font-weight="bold" text-anchor="middle">Denah arena 1,5 m x 3 m dan rute misi (tampak atas)</text>
+<rect x="230.0" y="70.0" width="390.0" height="780" fill="#f1f1f1" stroke="#333" stroke-width="5"/>
+<polyline points="289.3,733.0 291.1,597.8 304.1,512.0 288.5,434.0 370.4,252.0 389.9,252.0 413.3,252.0 436.7,252.0 460.1,252.0 568.0,288.4 560.7,377.3 579.7,462.1 582.6,542.7 588.8,712.2 503.0,712.2 346.5,782.4" fill="none" stroke="#d98200" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#p)"/>
+<rect x="269.8" y="759.0" width="39.0" height="46.8" fill="#1e1e1e"/>
+<rect x="514.7" y="665.4" width="39.0" height="15.6" fill="#193ff2"/>
+<rect x="483.5" y="743.4" width="39.0" height="15.6" fill="#009900"/>
+<circle cx="265.1" cy="597.8" r="6" fill="#009900"/>
+<circle cx="317.1" cy="597.8" r="6" fill="#d80000"/>
+<circle cx="278.1" cy="512.0" r="6" fill="#009900"/>
+<circle cx="330.1" cy="512.0" r="6" fill="#d80000"/>
+<circle cx="262.5" cy="434.0" r="6" fill="#009900"/>
+<circle cx="314.5" cy="434.0" r="6" fill="#d80000"/>
+<circle cx="389.9" cy="226.0" r="6" fill="#009900"/>
+<circle cx="389.9" cy="278.0" r="6" fill="#d80000"/>
+<circle cx="413.3" cy="226.0" r="6" fill="#009900"/>
+<circle cx="413.3" cy="278.0" r="6" fill="#d80000"/>
+<circle cx="436.7" cy="226.0" r="6" fill="#009900"/>
+<circle cx="436.7" cy="278.0" r="6" fill="#d80000"/>
+<circle cx="460.1" cy="226.0" r="6" fill="#009900"/>
+<circle cx="460.1" cy="278.0" r="6" fill="#d80000"/>
+<circle cx="586.7" cy="377.3" r="6" fill="#009900"/>
+<circle cx="534.7" cy="377.3" r="6" fill="#d80000"/>
+<circle cx="605.7" cy="462.1" r="6" fill="#009900"/>
+<circle cx="553.7" cy="462.1" r="6" fill="#d80000"/>
+<circle cx="608.6" cy="542.7" r="6" fill="#009900"/>
+<circle cx="556.6" cy="542.7" r="6" fill="#d80000"/>
+<circle cx="312.4" cy="800.6" r="6" fill="#193ff2"/>
+<circle cx="312.4" cy="782.4" r="6" fill="#193ff2"/>
+<circle cx="312.4" cy="764.2" r="6" fill="#193ff2"/>
+<circle cx="289.3" cy="733.0" r="10" fill="#f2c200" stroke="#222"/>
+<text x="215" y="738.0" text-anchor="end">START</text>
+<text x="215" y="517.0" text-anchor="end">1. Gerbang kiri (3)</text>
+<text x="425" y="187.0" text-anchor="middle">2. Gerbang atas (4)</text>
+<text x="635" y="465.0" text-anchor="start">3. Gerbang kanan (3)</text>
+<text x="635" y="678.2" text-anchor="start">4. Kotak biru: LED biru</text>
+<text x="635" y="756.2" text-anchor="start">5. Kotak hijau: LED hijau</text>
+<text x="215" y="787.4" text-anchor="end">FINISH: 3 bola biru</text>
+</svg>

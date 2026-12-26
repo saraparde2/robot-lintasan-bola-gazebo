@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<robot name="target_cube">
+
+  <link name="body">
+    <visual>
+      <geometry><box size="0.30 0.30 0.02"/></geometry>
+      <material name="cube_gray"><color rgba="0.8 0.8 0.8 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.01"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
+    </inertial>
+  </link>
+
+  <link name="marker">
+    <visual>
+      <geometry><box size="0.28 0.28 0.002"/></geometry>
+      <material name="marker_white"><color rgba="1 1 1 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+  </link>
+
+  <joint name="marker_joint" type="fixed">
+    <parent link="body"/>
+    <child link="marker"/>
+    <origin xyz="0 0 0.011" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo>
+    <static>true</static>
+  </gazebo>
+
+  <gazebo reference="marker">
+    <visual>
+      <material>
+        <pbr>
+          <metal>
+            <albedo_map>$(arg marker_texture_path)</albedo_map>
+            <roughness>1.0</roughness>
+            <metalness>0.0</metalness>
+          </metal>
+        </pbr>
+      </material>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+  </gazebo>
+
+</robot>

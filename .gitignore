@@ -1,0 +1,13 @@
+# Hasil build ROS 2
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# File cadangan editor
+*.save
+*~
+.vscode/
